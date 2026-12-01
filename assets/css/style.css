@@ -154,3 +154,16 @@ nav .icon-solid{display:none}nav a[aria-current="page"]>.icon:not(.icon-solid){d
 .hero-social .hero-link{margin-top:0}
 
 @media(max-width:400px){.hero-social{column-gap:12px}.hero-social .hero-link svg{width:24px;height:24px}}
+
+.multisaid-figure {
+  margin: 1.25rem 0 0;
+}
+.multisaid-figure a,
+.multisaid-figure img {
+  display: block;
+}
+.multisaid-figure img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
