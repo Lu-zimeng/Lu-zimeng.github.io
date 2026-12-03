@@ -167,3 +167,76 @@ nav .icon-solid{display:none}nav a[aria-current="page"]>.icon:not(.icon-solid){d
   height: auto;
   cursor: zoom-in;
 }
+
+/* Keep the theme switch beside the navigation, including when the menu is closed. */
+.nav-wrap #navigation { margin-left: auto; }
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  margin: 0 -10px 0 -12px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.theme-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
+@media (min-width: 761px) {
+  body:not(:has(.hero)) .theme-toggle { color: var(--ink); }
+}
+@media (max-width: 760px) {
+  .nav-wrap #navigation { order: 1; }
+  .nav-wrap .menu-toggle { margin-left: auto; }
+  .theme-toggle { margin-left: 8px; }
+}
+@media (max-width: 440px) {
+  .hero-social { column-gap: 14px; }
+  .hero-social .hero-link { gap: 5px; min-height: 40px; }
+  .hero-social .hero-link svg { width: 21px; height: 21px; }
+}
+@media (max-width: 365px) {
+  .hero-social { display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 28px; }
+}
+
+/* Use the site's blue-green accents on a dark slate background. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #141c25;
+  --ink: #e5ebf0;
+  --muted: #b1c0cc;
+  --accent: #94d4dc;
+  --line: #384956;
+  background: var(--surface);
+}
+[data-theme="dark"] :is(body, main > .content, .interior ~ .content, .skip) {
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-theme="dark"] :is(.about-details, .about-detail, .about-detail h3,
+  .about-detail .education-bullets, .section-heading > .icon) { color: var(--ink); }
+[data-theme="dark"] :is(footer, .side-rail a) { color: var(--muted); }
+[data-theme="dark"] main > .content a:not(.timeline-link) { color: #8fcaff; }
+[data-theme="dark"] .side-rail a:hover { color: var(--ink); }
+[data-theme="dark"] .site-header:has(~ .side-rail ~ main .interior) { background: var(--surface); }
+[data-theme="dark"] .site-header:has(~ .side-rail ~ main .interior) a { color: var(--ink); }
+[data-theme="dark"] .site-header:has(~ .side-rail ~ main .interior) a:hover { color: var(--accent); }
+[data-theme="dark"] .site-header #navigation a[aria-current="page"],
+[data-theme="dark"] .side-rail a[aria-current="page"] { color: var(--accent) !important; }
+[data-theme="dark"] .hero--video::after { background: rgba(5, 14, 25, .46); }
+@media (max-width: 760px) {
+  [data-theme="dark"] .site-header { background: var(--surface); }
+}
